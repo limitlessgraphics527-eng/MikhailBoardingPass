@@ -1,0 +1,449 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shorty Airways ✈️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Segoe UI',Arial,sans-serif;
+overflow-x:hidden;
+background:
+linear-gradient(rgba(2,10,25,.78),rgba(2,10,25,.9)),
+url("plane-bg.jpg") center/cover no-repeat fixed;
+color:white;
+}
+
+.cloud{
+position:fixed;
+font-size:30px;
+opacity:.8;
+pointer-events:none;
+z-index:1;
+animation:cloudMove linear infinite;
+}
+
+@keyframes cloudMove{
+0%{transform:translateX(-20vw);}
+100%{transform:translateX(120vw);opacity:0;}
+}
+
+.plane{
+position:fixed;
+font-size:28px;
+pointer-events:none;
+z-index:1;
+animation:flyPlane linear infinite;
+opacity:.9;
+}
+
+@keyframes flyPlane{
+0%{transform:translate(-20vw,20vh) rotate(10deg);}
+100%{transform:translate(120vw,-50vh) rotate(10deg);opacity:0;}
+}
+
+.container{
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:20px;
+position:relative;
+z-index:2;
+}
+
+.boarding-pass{
+width:100%;
+max-width:430px;
+background:#f5edd9;
+border-radius:28px;
+overflow:hidden;
+box-shadow:0 0 30px rgba(255,255,255,.2),0 0 80px rgba(0,0,0,.45);
+color:#111;
+position:relative;
+}
+
+.boarding-pass::before,
+.boarding-pass::after{
+content:"";
+position:absolute;
+width:35px;
+height:35px;
+background:#08101f;
+border-radius:50%;
+top:50%;
+transform:translateY(-50%);
+z-index:2;
+}
+
+.boarding-pass::before{left:-18px;}
+.boarding-pass::after{right:-18px;}
+
+.ticket-top{
+background:linear-gradient(135deg,#081a3a,#103c78);
+padding:24px;
+text-align:center;
+color:white;
+position:relative;
+overflow:hidden;
+}
+
+.ticket-top h1{
+font-size:30px;
+letter-spacing:2px;
+position:relative;
+z-index:2;
+}
+
+.airline{
+margin-top:6px;
+font-size:14px;
+opacity:.9;
+letter-spacing:2px;
+}
+
+.ticket-body{
+padding:24px;
+}
+
+.route{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:25px;
+}
+
+.city{
+font-size:32px;
+font-weight:bold;
+color:#0b2347;
+}
+
+.planeIcon{
+font-size:30px;
+color:#d4af37;
+animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-6px);}
+}
+
+.label{
+font-size:11px;
+font-weight:bold;
+letter-spacing:1px;
+color:#777;
+margin-top:14px;
+}
+
+.value{
+font-size:18px;
+font-weight:bold;
+padding-bottom:7px;
+border-bottom:1px dashed #aaa;
+color:#111;
+}
+
+input{
+width:100%;
+padding:14px;
+border-radius:14px;
+border:2px solid #0b2347;
+margin-top:12px;
+font-size:16px;
+outline:none;
+}
+
+button{
+width:100%;
+padding:14px;
+margin-top:16px;
+border:none;
+border-radius:16px;
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.02);
+}
+
+.boardBtn{
+background:#0b2347;
+color:white;
+}
+
+.unlockBtn{
+background:#d4af37;
+color:black;
+}
+
+.tapHint{
+margin-top:12px;
+font-size:14px;
+color:#0b2347;
+font-weight:bold;
+text-align:center;
+animation:pulseText 1.8s infinite;
+}
+
+@keyframes pulseText{
+0%,100%{opacity:.55;transform:scale(1);}
+50%{opacity:1;transform:scale(1.04);}
+}
+
+#unlockSection{
+display:none;
+margin-top:12px;
+animation:fadeIn .7s ease forwards;
+}
+
+@keyframes fadeIn{
+from{opacity:0;transform:translateY(15px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+.barcode{
+margin-top:24px;
+height:58px;
+border-radius:8px;
+background:repeating-linear-gradient(
+90deg,
+#111 0 3px,
+transparent 3px 7px,
+#111 7px 10px,
+transparent 10px 14px
+);
+}
+
+#error{
+margin-top:12px;
+font-weight:bold;
+color:red;
+text-align:center;
+}
+
+.contentBox{
+display:none;
+max-width:450px;
+width:100%;
+background:rgba(5,15,35,.94);
+border:1px solid #d4af37;
+padding:24px;
+border-radius:28px;
+text-align:center;
+box-shadow:0 0 35px rgba(212,175,55,.25);
+position:relative;
+overflow:hidden;
+}
+
+.contentBox h1{
+color:#f7d774;
+font-size:30px;
+}
+
+.contentBox p{
+margin-top:10px;
+opacity:.9;
+}
+
+video{
+width:100%;
+margin-top:15px;
+border-radius:16px;
+border:2px solid #d4af37;
+background:black;
+object-fit:contain;
+}
+
+.brand{
+margin-top:20px;
+font-size:13px;
+color:#999;
+text-align:center;
+}
+
+.brand span{
+color:#f7d774;
+font-weight:bold;
+}
+
+@media(max-width:500px){
+.city{font-size:25px;}
+.ticket-top h1{font-size:24px;}
+.contentBox{padding:20px;}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="boardingSound" preload="auto" loop>
+<source src="boarding.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="airportAmbient" preload="auto" loop>
+<source src="airport.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+<div class="boarding-pass" id="passwordBox">
+
+<div class="ticket-top">
+<h1>BOARDING PASS ✈️</h1>
+<p class="airline">SHORTY AIRWAYS</p>
+</div>
+
+<div class="ticket-body">
+
+<div class="route">
+<div class="city">MIKHAIL'S</div>
+<div class="planeIcon">✈️</div>
+<div class="city">BIRTHDAY</div>
+</div>
+
+<div class="label">PASSENGER</div>
+<div class="value">My Love ❤️</div>
+
+<div class="label">FLIGHT</div>
+<div class="value">BIRTHDAY-034</div>
+
+<div class="label">GATE</div>
+<div class="value">GATE 34</div>
+
+<div class="label">DESTINATION</div>
+<div class="value">Forever Together</div>
+
+<button class="boardBtn" onclick="startBoarding()">
+🎧 Begin Boarding
+</button>
+
+<p class="tapHint" id="tapHint">
+(Press Here To Begin Boarding)
+</p>
+
+<div id="unlockSection">
+
+<div class="label">BOARDING PASSWORD</div>
+
+<input type="password" id="passwordInput" placeholder="Enter Boarding Password">
+
+<button class="unlockBtn" onclick="unlockSurprise()">
+🔓 Unlock Flight Surprise
+</button>
+
+<p id="error"></p>
+
+</div>
+
+<div class="barcode"></div>
+
+</div>
+</div>
+
+<div class="contentBox" id="contentBox">
+
+<h1>Welcome Aboard My Love ✈️🎂</h1>
+
+<p>
+Your flight to endless love and happiness is now boarding ❤️
+</p>
+
+<video id="bdayVideo" controls autoplay loop playsinline>
+<source src="video.mp4" type="video/mp4">
+</video>
+
+<div class="brand">
+Created by <span>Limitless Graphics by Thea</span>
+</div>
+
+</div>
+
+</div>
+
+<script>
+const correctPassword = "Shorty1992";
+
+const boardingSound = document.getElementById("boardingSound");
+const airportAmbient = document.getElementById("airportAmbient");
+const video = document.getElementById("bdayVideo");
+
+window.addEventListener("load",()=>{
+boardingSound.volume=.9;
+boardingSound.play().catch(()=>{
+console.log("Autoplay blocked. Press Begin Boarding.");
+});
+});
+
+function startBoarding(){
+boardingSound.currentTime=0;
+boardingSound.play().catch(()=>{});
+
+document.getElementById("unlockSection").style.display="block";
+document.getElementById("tapHint").style.display="none";
+}
+
+function unlockSurprise(){
+const input = document.getElementById("passwordInput").value;
+const error = document.getElementById("error");
+
+if(input === correctPassword){
+
+boardingSound.pause();
+boardingSound.currentTime=0;
+
+airportAmbient.volume=.3;
+airportAmbient.play().catch(()=>{});
+
+document.getElementById("passwordBox").style.display="none";
+document.getElementById("contentBox").style.display="block";
+
+video.play().catch(()=>{});
+
+error.innerText="";
+
+}else{
+error.innerText="Invalid Boarding Password";
+}
+}
+
+function createCloud(){
+const cloud=document.createElement("div");
+cloud.className="cloud";
+cloud.innerHTML="☁️";
+cloud.style.top=Math.random()*90+"vh";
+cloud.style.animationDuration=12+Math.random()*10+"s";
+document.body.appendChild(cloud);
+setTimeout(()=>cloud.remove(),22000);
+}
+
+function createPlane(){
+const plane=document.createElement("div");
+plane.className="plane";
+plane.innerHTML="✈️";
+plane.style.top=Math.random()*80+"vh";
+plane.style.animationDuration=7+Math.random()*5+"s";
+document.body.appendChild(plane);
+setTimeout(()=>plane.remove(),14000);
+}
+
+setInterval(createCloud,1800);
+setInterval(createPlane,4000);
+</script>
+
+</body>
+</html>
+
